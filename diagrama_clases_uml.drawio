@@ -1,0 +1,271 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="uml-recomendacion" name="Diagrama de clases">
+    <mxGraphModel dx="2643" dy="1543" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#09555B;swimlaneFillColor=#E3F2FD;strokeColor=#BAC8D3;fontSize=12;labelBackgroundColor=none;fontColor=#EEEEEE;" value="&lt;b&gt;&lt;i&gt;Persona&lt;/i&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="114" width="340" x="510" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="c2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="- _nombre : str" vertex="1">
+          <mxGeometry height="24" width="340" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="c2" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#BAC8D3;labelBackgroundColor=none;fontColor=#EEEEEE;" value="" vertex="1">
+          <mxGeometry height="8" width="340" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="c2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="+ nombre : str {property}&lt;br&gt;&lt;i&gt;+ descripcion() : str {abstract}&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ mostrar_informacion() : None {abstract}&lt;/i&gt;" vertex="1">
+          <mxGeometry height="56" width="340" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#09555B;swimlaneFillColor=#FFF8DC;strokeColor=#BAC8D3;fontSize=12;labelBackgroundColor=none;fontColor=#EEEEEE;" value="&lt;b&gt;Usuario&lt;/b&gt;" vertex="1">
+          <mxGeometry height="210" width="430" x="30" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="c6" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="- _id : str&lt;br&gt;- _correo : str&lt;br&gt;- _resenas : List[Resena]" vertex="1">
+          <mxGeometry height="56" width="430" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="c6" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#BAC8D3;labelBackgroundColor=none;fontColor=#EEEEEE;" value="" vertex="1">
+          <mxGeometry height="8" width="430" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="c6" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="+ escribir_resena(pelicula, calificacion, comentario) : Resena&lt;br&gt;+ consultar_historial() : List[Resena]&lt;br&gt;+ generos_de_interes() : List[Tuple[str, int]]&lt;br&gt;+ recibir_recomendaciones(catalogo) : List[Pelicula]&lt;br&gt;+ descripcion() : str&lt;br&gt;+ mostrar_informacion() : None&lt;br&gt;+ a_diccionario() : dict" vertex="1">
+          <mxGeometry height="120" width="430" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#09555B;swimlaneFillColor=#FFF8DC;strokeColor=#BAC8D3;fontSize=12;labelBackgroundColor=none;fontColor=#EEEEEE;" value="&lt;b&gt;Director&lt;/b&gt;" vertex="1">
+          <mxGeometry height="194" width="340" x="560" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="c10" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="- _id : str&lt;br&gt;- _nacionalidad : str&lt;br&gt;- _peliculas : List[Pelicula]" vertex="1">
+          <mxGeometry height="56" width="340" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="c10" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#BAC8D3;labelBackgroundColor=none;fontColor=#EEEEEE;" value="" vertex="1">
+          <mxGeometry height="8" width="340" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="c10" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="+ agregar_pelicula(pelicula) : None&lt;br&gt;+ quitar_pelicula(pelicula) : None&lt;br&gt;+ mostrar_filmografia() : None&lt;br&gt;+ descripcion() : str&lt;br&gt;+ mostrar_informacion() : None&lt;br&gt;+ a_diccionario() : dict" vertex="1">
+          <mxGeometry height="104" width="340" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#09555B;swimlaneFillColor=#FFF8DC;strokeColor=#BAC8D3;fontSize=12;labelBackgroundColor=none;fontColor=#EEEEEE;" value="&lt;b&gt;Pelicula&lt;/b&gt;" vertex="1">
+          <mxGeometry height="274" width="340" x="470" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="c14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="- _id : str&lt;br&gt;- _titulo : str&lt;br&gt;- _genero : str&lt;br&gt;- _duracion : int&lt;br&gt;- _anio : int&lt;br&gt;- _sinopsis : str&lt;br&gt;- _director : Director&lt;br&gt;- _resenas : List[Resena]" vertex="1">
+          <mxGeometry height="136" width="340" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="c14" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#BAC8D3;labelBackgroundColor=none;fontColor=#EEEEEE;" value="" vertex="1">
+          <mxGeometry height="8" width="340" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="c14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="+ agregar_resena(resena) : None&lt;br&gt;+ mostrar_resenas() : None&lt;br&gt;+ promedio_calificacion() : float&lt;br&gt;+ ha_sido_resenada_por(usuario) : bool&lt;br&gt;+ mostrar_informacion() : None&lt;br&gt;+ a_diccionario() : dict" vertex="1">
+          <mxGeometry height="104" width="340" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#09555B;swimlaneFillColor=#FFF8DC;strokeColor=#BAC8D3;fontSize=12;labelBackgroundColor=none;fontColor=#EEEEEE;" value="&lt;b&gt;Resena&lt;/b&gt;" vertex="1">
+          <mxGeometry height="178" width="340" x="410" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="c18" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="- _id : str&lt;br&gt;- _calificacion : int&lt;br&gt;- _comentario : str&lt;br&gt;- _usuario : Usuario&lt;br&gt;- _pelicula : Pelicula" vertex="1">
+          <mxGeometry height="88" width="340" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="c18" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#BAC8D3;labelBackgroundColor=none;fontColor=#EEEEEE;" value="" vertex="1">
+          <mxGeometry height="8" width="340" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="c18" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="&lt;u&gt;+ validar_calificacion(valor) : int {static}&lt;/u&gt;&lt;br&gt;+ mostrar_informacion() : None&lt;br&gt;+ a_diccionario() : dict" vertex="1">
+          <mxGeometry height="56" width="340" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#09555B;swimlaneFillColor=#E8F5E9;strokeColor=#BAC8D3;fontSize=12;labelBackgroundColor=none;fontColor=#EEEEEE;" value="&lt;b&gt;SistemaRecomendacion&lt;/b&gt;" vertex="1">
+          <mxGeometry height="210" width="520" x="970" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="c22" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="- _persistencia : InterfazPersistencia&lt;br&gt;- _directores : List[Director]&lt;br&gt;- _peliculas : List[Pelicula]&lt;br&gt;- _usuarios : List[Usuario]&lt;br&gt;- _resenas : List[Resena]" vertex="1">
+          <mxGeometry height="88" width="520" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="c22" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#BAC8D3;labelBackgroundColor=none;fontColor=#EEEEEE;" value="" vertex="1">
+          <mxGeometry height="8" width="520" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="c22" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="+ registrar_director(nombre, nacionalidad) : Director&lt;br&gt;+ registrar_pelicula(titulo, genero, duracion, anio, sinopsis, director) : Pelicula&lt;br&gt;+ registrar_usuario(nombre, correo) : Usuario&lt;br&gt;+ registrar_resena(usuario, pelicula, calificacion, comentario) : Resena&lt;br&gt;+ guardar() : str" vertex="1">
+          <mxGeometry height="88" width="520" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#09555B;swimlaneFillColor=#E8F5E9;strokeColor=#BAC8D3;fontSize=12;labelBackgroundColor=none;fontColor=#EEEEEE;" value="&lt;b&gt;MenuConsola&lt;/b&gt;" vertex="1">
+          <mxGeometry height="194" width="330" x="1300" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="c26" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="- _sistema : SistemaRecomendacion" vertex="1">
+          <mxGeometry height="24" width="330" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="c26" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#BAC8D3;labelBackgroundColor=none;fontColor=#EEEEEE;" value="" vertex="1">
+          <mxGeometry height="8" width="330" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="c26" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="+ ejecutar() : None&lt;br&gt;+ registrar_director() : None&lt;br&gt;+ registrar_pelicula() : None&lt;br&gt;+ registrar_usuario() : None&lt;br&gt;+ registrar_resena() : None&lt;br&gt;+ generar_recomendaciones() : None&lt;br&gt;+ guardar() : None&lt;br&gt;+ analizar() : None" vertex="1">
+          <mxGeometry height="136" width="330" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#09555B;swimlaneFillColor=#F3E5F5;strokeColor=#BAC8D3;fontSize=12;labelBackgroundColor=none;fontColor=#EEEEEE;" value="&lt;b&gt;AnalizadorDatos&lt;/b&gt;" vertex="1">
+          <mxGeometry height="178" width="380" x="1530" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="c30" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="- _ruta_archivo : str&lt;br&gt;- _carpeta_graficas : str&lt;br&gt;- _datos : dict" vertex="1">
+          <mxGeometry height="56" width="380" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="c30" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#BAC8D3;labelBackgroundColor=none;fontColor=#EEEEEE;" value="" vertex="1">
+          <mxGeometry height="8" width="380" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="c30" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="+ cargar_datos() : None&lt;br&gt;+ peliculas_por_genero() : dict&lt;br&gt;+ top_peliculas(cantidad) : list&lt;br&gt;+ generos_mas_resenados() : dict&lt;br&gt;+ ejecutar_analisis(mostrar_graficas) : None" vertex="1">
+          <mxGeometry height="88" width="380" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#09555B;swimlaneFillColor=#E3F2FD;strokeColor=#BAC8D3;fontSize=12;labelBackgroundColor=none;fontColor=#EEEEEE;" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;InterfazPersistencia&lt;/i&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="96" width="520" x="890" y="894" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="c34" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="24" width="520" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="c34" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#BAC8D3;labelBackgroundColor=none;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="520" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="c34" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="&lt;i&gt;+ guardar(directores, peliculas, usuarios, resenas) {abstract}&lt;/i&gt;" vertex="1">
+          <mxGeometry height="24" width="520" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#09555B;swimlaneFillColor=#FFF8DC;strokeColor=#BAC8D3;fontSize=12;labelBackgroundColor=none;fontColor=#EEEEEE;" value="&lt;b&gt;GestorArchivos&lt;/b&gt;" vertex="1">
+          <mxGeometry height="82" width="520" x="900" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="c38" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="- _ruta_archivo : str" vertex="1">
+          <mxGeometry height="24" width="520" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="c38" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#BAC8D3;labelBackgroundColor=none;fontColor=#EEEEEE;" value="" vertex="1">
+          <mxGeometry height="8" width="520" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="c38" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;whiteSpace=wrap;fontSize=11;labelBackgroundColor=none;fontColor=#000000;" value="+ guardar(directores, peliculas, usuarios, resenas) : str" vertex="1">
+          <mxGeometry height="24" width="520" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;fillColor=#09555B;strokeColor=#BAC8D3;fontSize=12;labelBackgroundColor=none;fontColor=#EEEEEE;" value="datos.json" vertex="1">
+          <mxGeometry height="60" width="120" x="1830" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" edge="1" parent="1" source="c6" style="html=1;endArrow=block;endFill=0;endSize=14;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" edge="1" parent="1" source="c10" style="html=1;endArrow=block;endFill=0;endSize=14;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" edge="1" parent="1" source="c38" style="html=1;endArrow=block;endFill=0;endSize=14;dashed=1;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c34" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" edge="1" parent="1" source="c10" style="html=1;endArrow=none;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c14" value="dirige">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" connectable="0" parent="c46" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c48" connectable="0" parent="c46" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c49" edge="1" parent="1" source="c14" style="html=1;endArrow=none;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c18" value="recibe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" connectable="0" parent="c49" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c51" connectable="0" parent="c49" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c52" edge="1" parent="1" source="c6" style="html=1;endArrow=none;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c18" value="escribe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" connectable="0" parent="c52" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c54" connectable="0" parent="c52" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c55" edge="1" parent="1" source="c6" style="html=1;endArrow=open;endSize=10;dashed=1;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c14" value="«recomienda»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" edge="1" parent="1" source="c22" style="html=1;startArrow=diamondThin;startFill=0;startSize=14;endArrow=none;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" connectable="0" parent="c56" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c58" connectable="0" parent="c56" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c59" edge="1" parent="1" source="c22" style="html=1;startArrow=diamondThin;startFill=0;startSize=14;endArrow=none;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c60" connectable="0" parent="c59" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c61" connectable="0" parent="c59" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c62" edge="1" parent="1" source="c22" style="html=1;startArrow=diamondThin;startFill=0;startSize=14;endArrow=none;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" connectable="0" parent="c62" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c64" connectable="0" parent="c62" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c65" edge="1" parent="1" source="c22" style="html=1;startArrow=diamondThin;startFill=0;startSize=14;endArrow=none;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c18" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c66" connectable="0" parent="c65" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c67" connectable="0" parent="c65" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c68" edge="1" parent="1" source="c22" style="html=1;endArrow=open;endSize=10;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c34" value="usa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c69" connectable="0" parent="c68" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c70" connectable="0" parent="c68" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c71" edge="1" parent="1" source="c26" style="html=1;endArrow=open;endSize=10;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c22" value="controla">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c72" connectable="0" parent="c71" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c73" connectable="0" parent="c71" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=none;fontColor=#EEEEEE;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c74" edge="1" parent="1" source="c26" style="html=1;endArrow=open;endSize=10;dashed=1;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c30" value="«usa»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c75" edge="1" parent="1" source="c38" style="html=1;endArrow=open;endSize=10;dashed=1;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c42" value="«escribe»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c76" edge="1" parent="1" source="c30" style="html=1;endArrow=open;endSize=10;dashed=1;fontSize=11;labelBackgroundColor=none;strokeColor=#0B4D6A;fontColor=default;" target="c42" value="«lee»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
