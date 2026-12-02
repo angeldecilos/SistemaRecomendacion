@@ -23,3 +23,7 @@ class ErrorGuardadoError(ErrorSistema):
 
 class ErrorAnalisisError(ErrorSistema):
     """Se lanza cuando no se puede leer o analizar el archivo JSON."""
+
+
+class ErrorCargaError(ErrorSistema):
+    """Se lanza cuando el archivo JSON no se puede leer o está dañado."""

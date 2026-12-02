@@ -3,7 +3,7 @@ import json
 import os
 
 from gestionDatos.interfaz_persistencia import InterfazPersistencia
-from modelo.excepciones import ErrorGuardadoError
+from modelo.excepciones import ErrorCargaError,ErrorGuardadoError
 
 
 class GestorArchivos(InterfazPersistencia):
@@ -38,3 +38,21 @@ class GestorArchivos(InterfazPersistencia):
             raise ErrorGuardadoError(
                 f"No se pudo guardar el archivo '{self._ruta_archivo}': {error}")
         return self._ruta_archivo
+
+    def cargar(self):
+     """Lee el JSON y devuelve el diccionario con los datos.
+
+     Devuelve None si el archivo todavía no existe (primera ejecución).
+     """
+     if not os.path.exists(self._ruta_archivo):
+         return None
+     try:
+         with open(self._ruta_archivo, "r", encoding="utf-8") as archivo:
+             datos = json.load(archivo)
+     except json.JSONDecodeError:
+         raise ErrorCargaError("El archivo JSON está dañado o vacío.")
+     except OSError as error:
+         raise ErrorCargaError(f"No se pudo leer '{self._ruta_archivo}': {error}")
+     if not isinstance(datos, dict):
+         raise ErrorCargaError("El archivo JSON no tiene el formato esperado.")
+     return datos

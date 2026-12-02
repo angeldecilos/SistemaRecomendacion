@@ -12,3 +12,7 @@ class InterfazPersistencia(ABC):
     @abstractmethod
     def guardar(self, directores, peliculas, usuarios, resenas):
         """Guarda las listas de objetos del sistema."""
+
+    @abstractmethod
+    def cargar(self):
+        """Lee la información guardada. Devuelve None si no hay datos previos."""

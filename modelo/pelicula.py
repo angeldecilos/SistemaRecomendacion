@@ -30,6 +30,15 @@ class Pelicula:
     def id(self):
         return self._id
 
+    def restaurar_id(self, identificador):
+        """Reasigna el identificador guardado y ajusta el contador de la clase."""
+        self._id = identificador
+        try:
+            numero = int(identificador[1:])
+        except (ValueError, TypeError):
+            raise DatoInvalidoError(f"Identificador inválido: {identificador!r}")
+        type(self)._contador = max(type(self)._contador, numero)
+
     @property
     def titulo(self):
         return self._titulo

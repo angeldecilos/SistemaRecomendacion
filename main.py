@@ -70,7 +70,7 @@ class MenuConsola:
         nombre = pedir_texto("Nombre del director: ")
         nacionalidad = pedir_texto("Nacionalidad: ")
         director = self._sistema.registrar_director(nombre, nacionalidad)
-        print(f"✔ Director registrado: {director.descripcion()}")
+        print(f"Director registrado: {director.descripcion()}")
 
     def registrar_pelicula(self):
         director = elegir(self._sistema.directores, "el director", lambda d: d.nombre)
@@ -81,13 +81,13 @@ class MenuConsola:
         sinopsis = pedir_texto("Sinopsis: ")
         pelicula = self._sistema.registrar_pelicula(
             titulo, genero, duracion, anio, sinopsis, director)
-        print(f"✔ Película registrada: {pelicula}")
+        print(f"Película registrada: {pelicula}")
 
     def registrar_usuario(self):
         nombre = pedir_texto("Nombre del usuario: ")
         correo = pedir_texto("Correo electrónico: ")
         usuario = self._sistema.registrar_usuario(nombre, correo)
-        print(f"✔ Usuario registrado: {usuario.descripcion()}")
+        print(f"Usuario registrado: {usuario.descripcion()}")
 
     def consultar_catalogo(self):
         peliculas = self._sistema.peliculas
@@ -105,7 +105,7 @@ class MenuConsola:
         calificacion = pedir_entero("Calificación (1 a 5 estrellas): ")
         comentario = pedir_texto("Comentario: ")
         resena = self._sistema.registrar_resena(usuario, pelicula, calificacion, comentario)
-        print("✔ Reseña registrada:")
+        print("Reseña registrada:")
         resena.mostrar_informacion()
 
     def consultar_historial(self):
@@ -118,7 +118,7 @@ class MenuConsola:
         try:
             recomendadas = usuario.recibir_recomendaciones(self._sistema.peliculas)
         except SinResenasError as error:
-            print(f"⚠ {error}")
+            print(f"{error}")
             return
         generos = ", ".join(f"{g} ({n})" for g, n in usuario.generos_de_interes())
         print(f"\nGéneros de interés de {usuario.nombre}: {generos}")
@@ -133,7 +133,7 @@ class MenuConsola:
 
     def guardar(self):
         ruta = self._sistema.guardar()
-        print(f"✔ Información guardada en: {ruta}")
+        print(f"Información guardada en: {ruta}")
 
     def analizar(self):
         AnalizadorDatos(RUTA_JSON).ejecutar_analisis()
@@ -172,16 +172,16 @@ class MenuConsola:
                 break
             accion = acciones.get(opcion)
             if accion is None:
-                print("⚠ Opción inválida. Elija un número del menú.")
+                print("Opción inválida. Elija un número del menú.")
                 continue
             try:
                 accion()
             except ErrorSistema as error:
-                print(f"⚠ Error: {error}")
+                print(f"Error: {error}")
             except (EOFError, KeyboardInterrupt):
                 print("\nOperación cancelada.")
             except Exception as error:  # error inesperado: no cierra el programa
-                print(f"⚠ Ocurrió un error inesperado: {error}")
+                print(f"Ocurrió un error inesperado: {error}")
 
 
 def main():
@@ -189,6 +189,14 @@ def main():
     if "--demo" in sys.argv:
         cargar_datos_demo(sistema)
         print("(Datos de demostración cargados)")
+    else:
+        try:
+            if sistema.cargar():
+                print(f"(Información recuperada de datos.json: {len(sistema.directores)} director(es), "
+                      f"{len(sistema.peliculas)} película(s), {len(sistema.usuarios)} usuario(s), "
+                      f"{len(sistema.resenas)} reseña(s))")
+        except ErrorSistema as error:
+            print(f"No se pudo recuperar la información guardada: {error}")
     MenuConsola(sistema).ejecutar()
 
 

@@ -1,7 +1,7 @@
 """Clase coordinadora: guarda las listas y aplica las reglas del sistema."""
 from gestionDatos.interfaz_persistencia import InterfazPersistencia
 from modelo.director import Director
-from modelo.excepciones import DatoInvalidoError
+from modelo.excepciones import DatoInvalidoError, ErrorCargaError, ErrorSistema
 from modelo.pelicula import Pelicula
 from modelo.usuario import Usuario
 
@@ -72,3 +72,38 @@ class SistemaRecomendacion:
     def guardar(self):
         return self._persistencia.guardar(
             self._directores, self._peliculas, self._usuarios, self._resenas)
+
+    def cargar(self):
+        """Reconstruye los objetos a partir del JSON guardado.
+
+        Devuelve True si cargó información, False si no había archivo.
+        """
+        datos = self._persistencia.cargar()
+        if datos is None:
+            return False
+        try:
+            directores, peliculas, usuarios = {}, {}, {}
+            for d in datos["directores"]:
+                obj = self.registrar_director(d["nombre"], d["nacionalidad"])
+                obj.restaurar_id(d["id"])
+                directores[d["id"]] = obj
+            for p in datos["peliculas"]:
+                obj = self.registrar_pelicula(p["titulo"], p["genero"], p["duracion"], p["anio"],
+                                              p["sinopsis"], directores[p["id_director"]])
+                obj.restaurar_id(p["id"])
+                peliculas[p["id"]] = obj
+            for u in datos["usuarios"]:
+                obj = self.registrar_usuario(u["nombre"], u["correo"])
+                obj.restaurar_id(u["id"])
+                usuarios[u["id"]] = obj
+            for r in datos["resenas"]:
+                obj = self.registrar_resena(usuarios[r["id_usuario"]], peliculas[r["id_pelicula"]],
+                                            r["calificacion"], r["comentario"])
+                obj.restaurar_id(r["id"])
+        except (KeyError, TypeError, AttributeError) as error:
+            self._directores, self._peliculas, self._usuarios, self._resenas = [], [], [], []
+            raise ErrorCargaError(f"El archivo JSON no tiene la estructura esperada ({error}).")
+        except ErrorSistema as error:
+            self._directores, self._peliculas, self._usuarios, self._resenas = [], [], [], []
+            raise ErrorCargaError(f"Los datos guardados no son válidos: {error}")
+        return True
